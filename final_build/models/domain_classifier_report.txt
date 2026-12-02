@@ -1,0 +1,31 @@
+5-fold cross-validation accuracy, C=1: 0.799
+5-fold cross-validation accuracy, C=10: 0.840
+5-fold cross-validation accuracy, C=50: 0.840
+
+Chosen C=10
+
+Cross-validation report (training questions):
+                precision    recall  f1-score   support
+
+      consumer      0.727     0.774     0.750        62
+general_rights      0.829     0.784     0.806        74
+    harassment      0.828     0.800     0.814        60
+           rti      0.857     0.900     0.878        60
+        tenant      0.968     0.952     0.960        63
+
+      accuracy                          0.840       319
+     macro avg      0.842     0.842     0.841       319
+  weighted avg      0.842     0.840     0.840       319
+
+
+Held-out test on the English questions of the test bank: 46/48 = 0.958
+Misclassified bank questions:
+  expected consumer       got general_rights (0.79)  What is product liability?
+  expected harassment     got general_rights (0.40)  What is the time limit to file a POSH complaint?
+
+Confusion matrix on the bank (rows=true, cols=predicted) ['consumer', 'general_rights', 'harassment', 'rti', 'tenant']
+[[ 8  1  0  0  0]
+ [ 0  8  0  0  0]
+ [ 0  1  7  0  0]
+ [ 0  0  0 13  0]
+ [ 0  0  0  0 10]]

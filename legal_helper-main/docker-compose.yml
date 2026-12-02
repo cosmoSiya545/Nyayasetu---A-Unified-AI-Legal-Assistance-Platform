@@ -1,0 +1,20 @@
+# One-command PostgreSQL for local development.
+#   docker compose up -d
+# Then set backend/.env DATABASE_URL to:
+#   postgresql+psycopg2://legal_user:legal_pass@localhost:5432/legal_platform
+services:
+  db:
+    image: postgres:16
+    container_name: legal_platform_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: legal_user
+      POSTGRES_PASSWORD: legal_pass
+      POSTGRES_DB: legal_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - legal_pgdata:/var/lib/postgresql/data
+
+volumes:
+  legal_pgdata:

@@ -1,0 +1,21 @@
+NyayaSetu review fixes (2 Dec 2026). Paths are relative to legal_helper-main\legal_helper-main\ (the folder that contains final_build). Copy each file over the original.
+
+final_build/src/pipeline.py      _stage_direct: no direct POSH answer when the question is about salary/gratuity/dismissal etc. and has no harassment cue (was: "my employer fails to pay my salary" -> POSH s.26; "gratuity" -> POSH s.4 / s.9).
+final_build/src/pipeline.py      _is_tenancy_registration_question: "rent"/"lease" must start a word (was: "parent", "current", "different", "please" forced the domain to tenant and answered MRC Act s.55).
+final_build/src/pipeline.py      _tenant_provision_response: same word-start match for the "rental" test ("please" counted as "lease").
+final_build/src/pipeline.py      _rti_provision_response: "fine" matched as a whole word (was: "Define public authority under RTI" -> s.20 penalty answer).
+final_build/src/pipeline.py      _stage_generate_verify: with LLM_BACKEND=openai a failed or timed-out Ollama call returns the safe refusal (label LLM_UNAVAILABLE) instead of HTTP 500. GPU path re-raises exactly as before.
+final_build/src/direct_routes.py tenant_deposit: needs a rental word (was: "interest rate on a fixed deposit" -> MRC Act s.56).
+final_build/src/direct_routes.py rti_reason: excludes "purpose of the RTI Act" (was answered "No. Section 6(2) ... no reason required").
+final_build/src/translate.py      _generate_on_gpu: translate on the CPU when CUDA is absent (was: model.to("cuda") raised on every Hindi question on a CPU laptop). GPU branch unchanged.
+final_build/src/modernize.py      _light_edit: keeps "shall" when a negative subject precedes it ("No person shall" -> "No person must" changed the meaning).
+final_build/src/modernize.py      check_rewrite: hard failure when the rewrite has fewer negations than the original (dropping one "not" out of two passed before).
+final_build/src/modernize_api.py  _run_job: an exception marks the job "failed" with a warning (was: thread died, job stayed "running", website polled for ever).
+final_build/requirements.txt      added chromadb, langchain-core, networkx, python-multipart, pypdf, neo4j (imported by the code or switched on by start_all.ps1, missing from the list).
+final_build/src/RUNBOOK.md        documented VITE_ASK_TIMEOUT_MS in the settings table.
+legal_helper-main/backend/app/services/ml_client.py   format_job: message for the new "failed" job state.
+legal_helper-main/backend/app/routes/documents.py     treats "failed" as finished; a PROCESSING document whose job id was lost (backend restart) is reset instead of polling for ever.
+legal_helper-main/frontend/src/services/conversationService.js   ASK_TIMEOUT_MS read from VITE_ASK_TIMEOUT_MS (default 150000 unchanged); CPU answers take longer than 150 s, so the page said "taking too long" while the backend was still working.
+legal_helper-main/.gitignore      ignores backend/uploads/* (users' uploaded documents were not ignored; "uploads/*" only covers legal_helper-main/uploads).
+setup_once.ps1                    finds backend/frontend inside legal_helper-main\ too; falls back to requirements.txt when requirements_model.txt is missing; stops when pip/npm/ollama fail (exit codes were ignored); runs seed.py (demo login did not exist on a fresh database); writes VITE_ASK_TIMEOUT_MS=660000; tells the user to restart Ollama so OLLAMA_CONTEXT_LENGTH applies.
+start_all.ps1                     finds backend/frontend inside legal_helper-main\ too (with the current folder layout the backend and frontend windows failed).

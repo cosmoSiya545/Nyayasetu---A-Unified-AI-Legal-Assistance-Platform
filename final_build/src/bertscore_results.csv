@@ -1,0 +1,27 @@
+﻿question,precision,recall,f1
+How long does a PIO have to respond to an RTI request?,0.895,0.802,0.846
+Who can file an RTI application?,0.832,0.888,0.859
+What are the exemptions under RTI?,0.854,0.783,0.817
+How do I file an RTI appeal?,0.881,0.801,0.839
+What is the penalty if a PIO fails to give information?,0.871,0.784,0.825
+Is it mandatory to register a rent agreement in Maharashtra?,0.859,0.867,0.863
+Who is responsible for registration of the rent agreement?,0.84,0.825,0.833
+Can my landlord evict me if I pay rent regularly?,0.892,0.81,0.849
+What happens when a leave and licence expires?,0.883,0.808,0.844
+How do I file a complaint about a defective product?,0.862,0.784,0.821
+What is the time limit to file a consumer complaint?,0.895,0.823,0.858
+How do I file a sexual harassment complaint at work?,0.889,0.844,0.866
+What is the Internal Committee under POSH?,0.877,0.769,0.819
+What is the Local Committee under POSH?,0.918,0.83,0.872
+My landlord wants me to sign a rent agreement but says registration is not needed. Is he right?,0.859,0.867,0.863
+Do I have to get my leave and licence agreement registered?,0.859,0.867,0.863
+How many days does the public authority get to reply to my information request?,0.895,0.802,0.846
+Which kinds of information can the government refuse to give under the RTI law?,0.854,0.783,0.817
+The officer did not reply to my RTI. Where do I go next?,0.881,0.801,0.839
+Can an officer be fined for delaying RTI information?,0.871,0.784,0.825
+Within how many years can I approach the consumer commission?,0.895,0.823,0.858
+I received a faulty phone and the shop will not replace it. How do I complain?,0.862,0.784,0.821
+Who handles sexual harassment complaints in a company with 10 or more employees?,0.877,0.769,0.819
+My company has fewer than 10 employees. Where can a harassment complaint go?,0.918,0.83,0.872
+How do I make a written complaint of harassment at my workplace?,0.889,0.844,0.866
+Can a landlord throw out a tenant who always pays on time?,0.892,0.81,0.849

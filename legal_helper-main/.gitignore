@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Uploads (keep folder, ignore contents)
+uploads/*
+!uploads/.gitkeep
+# the backend writes users' uploaded documents here (UPLOAD_DIR=uploads, run from backend/)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/

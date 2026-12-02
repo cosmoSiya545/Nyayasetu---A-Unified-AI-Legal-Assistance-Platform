@@ -1,0 +1,26 @@
+torch --index-url https://download.pytorch.org/whl/cu121
+transformers
+accelerate
+bitsandbytes
+sentence-transformers
+faiss-cpu
+rank_bm25
+datasets
+pandas
+pyarrow
+scikit-learn
+joblib
+fastapi
+uvicorn
+pytesseract
+pdf2image
+PyMuPDF
+python-docx
+IndicTransToolkit
+# imported by the code but missing from this list
+chromadb          # VECTOR_BACKEND=chroma (start_all.ps1 sets it)
+langchain-core    # ORCHESTRATOR=langchain (start_all.ps1 sets it)
+networkx          # legal_graph.py (related provisions)
+python-multipart  # file upload to the document modernizer
+pypdf             # PDF text fallback in modernize.py
+neo4j             # optional: only with GRAPH_BACKEND=neo4j
